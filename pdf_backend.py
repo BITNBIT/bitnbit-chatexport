@@ -56,7 +56,7 @@ def postprocess(chat, raw_pdf, target, embed=True, progress=None):
                 writer.add_outline_item(title=label, page_number=pno, parent=parent)
                 start = pno
                 break
-    writer.add_metadata({'/Title':chat.title, '/Author':'BitNBit · Vincenzo Ciccarelli', '/Creator':'BitNBit ChatPDF 1.0.0', '/Subject':'Chat archive'})
+    writer.add_metadata({'/Title':chat.title, '/Author':'BitNBit · Vincenzo Ciccarelli', '/Creator':'BitNBit ChatExport 1.0.0', '/Subject':'Chat archive'})
     # Preserve exact Unicode text even when the display font lacks an emoji glyph.
     from desktop_exports import serialize
     writer.add_attachment('chat-data.json', serialize(chat, 'json', chat.include_hash).encode('utf-8'))

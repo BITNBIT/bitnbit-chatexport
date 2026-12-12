@@ -22,10 +22,10 @@ jobs:
       - run: python -m pytest -q
       - name: Build Windows
         if: runner.os == 'Windows'
-        run: python -m PyInstaller --clean --noconfirm --onefile --windowed --name BitNBitChatPDF --icon ui/icon.ico --add-data "ui;ui" app.py
+        run: python -m PyInstaller --clean --noconfirm --onefile --windowed --name BitNBitChatExport --icon ui/icon.ico --add-data "ui;ui" app.py
       - name: Build macOS
         if: runner.os == 'macOS'
-        run: python -m PyInstaller --clean --noconfirm --windowed --name "BitNBit ChatPDF" --icon ui/icon.icns --add-data "ui:ui" app.py
+        run: python -m PyInstaller --clean --noconfirm --windowed --name "BitNBit ChatExport" --icon ui/icon.icns --add-data "ui:ui" app.py
       - name: Collect licenses
         run: python tools/collect_licenses.py dist/licenses
       - name: Package Windows
@@ -33,24 +33,24 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item LICENSE,README.md,THIRD_PARTY_NOTICES.md dist/
-          Compress-Archive -Path dist/* -DestinationPath BitNBitChatPDF-Windows.zip
+          Compress-Archive -Path dist/* -DestinationPath BitNBitChatExport-Windows.zip
       - name: Package macOS
         if: runner.os == 'macOS'
         run: |
           cp LICENSE README.md THIRD_PARTY_NOTICES.md dist/
           cd dist
-          ditto -c -k --sequesterRsrc --keepParent "BitNBit ChatPDF.app" ../BitNBitChatPDF-macOS-AppleSilicon.zip
+          ditto -c -k --sequesterRsrc --keepParent "BitNBit ChatExport.app" ../BitNBitChatExport-macOS-AppleSilicon.zip
           cd ..
-          zip -r BitNBitChatPDF-macOS-AppleSilicon.zip dist/licenses dist/LICENSE dist/README.md dist/THIRD_PARTY_NOTICES.md
+          zip -r BitNBitChatExport-macOS-AppleSilicon.zip dist/licenses dist/LICENSE dist/README.md dist/THIRD_PARTY_NOTICES.md
       - uses: actions/upload-artifact@v4
         with:
-          name: BitNBitChatPDF-${{ runner.os }}
-          path: BitNBitChatPDF-*.zip
+          name: BitNBitChatExport-${{ runner.os }}
+          path: BitNBitChatExport-*.zip
       - name: Publish tagged build
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "BitNBit ChatPDF $GITHUB_REF_NAME" --notes "Desktop release for Windows and macOS. See README for installation and current limitations."
-          gh release upload "$GITHUB_REF_NAME" BitNBitChatPDF-*.zip --clobber
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "BitNBit ChatExport $GITHUB_REF_NAME" --notes "Desktop release for Windows and macOS. See README for installation and current limitations."
+          gh release upload "$GITHUB_REF_NAME" BitNBitChatExport-*.zip --clobber

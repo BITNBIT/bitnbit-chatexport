@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the author when referring to this software. Citation does not grant reuse or redistribution rights."
-title: "BitNBit ChatPDF"
+title: "BitNBit ChatExport"
 version: "1.0.0"
 date-released: "2026-12-12"
 type: software
@@ -10,7 +10,7 @@ authors:
     affiliation: "BitNBit"
     orcid: "https://orcid.org/0009-0001-9269-1237"
     email: "bitnbitdeveloper@gmail.com"
-repository-code: "https://github.com/BITNBIT/bitnbit-chatpdf"
+repository-code: "https://github.com/BITNBIT/bitnbit-chatexport"
 url: "https://www.bitnbit.com/"
 license: "LicenseRef-BitNBit-Personal-Use"
 keywords:

@@ -1,4 +1,4 @@
-# BitNBit ChatPDF · Italiano
+# BitNBit ChatExport · Italiano
 
 Di **BitNBit · Vincenzo Ciccarelli**. Applicazione locale per **Windows e Mac** per convertire le esportazioni WhatsApp in PDF, Markdown, CSV, TXT/TSV e JSON.
 
@@ -10,7 +10,7 @@ Non ricostruisce dati mancanti e non certifica l’autenticità dei messaggi.
 
 ## Avvio rapido
 
-Windows: scarica l’eseguibile dalla [pagina Release](https://github.com/BITNBIT/bitnbit-chatpdf/releases), se disponibile. Dal sorgente: installa Python 3.10+ e fai doppio clic su `Avvia.bat`.
+Windows: scarica l’eseguibile dalla [pagina Release](https://github.com/BITNBIT/bitnbit-chatexport/releases), se disponibile. Dal sorgente: installa Python 3.10+ e fai doppio clic su `Avvia.bat`.
 
 Mac: scarica il pacchetto `.app` dalla stessa pagina, quando la build è disponibile; oppure esegui `bash Avvia.command`. Build non firmata e non notarizzata; verifica interattiva su Mac ancora da completare.
 

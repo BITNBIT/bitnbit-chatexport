@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>BitNBit ChatPDF</title>
+<title>BitNBit ChatExport</title>
 <style>
   :root { --green:#00a884; --green-d:#008069; --bg:#f0f2f5; --line:#e9edef; --text:#111b21; --sub:#667781; }
   * { box-sizing:border-box; }
@@ -64,7 +64,7 @@
 <aside>
   <div class="brand">
     <img src="icon.png" width="40" height="40" alt="BitNBit">
-    <div><b>BitNBit ChatPDF</b><small>BitNBit · Vincenzo Ciccarelli</small></div>
+    <div><b>BitNBit ChatExport</b><small>Converti chat esportate da WhatsApp</small></div>
   </div>
   <div class="actions">
     <button class="primary" onclick="importa()">＋ Importa chat</button>
@@ -130,7 +130,7 @@ function renderList() {
     const c = chats[id];
     return `<div class="item ${id === current ? 'sel' : ''}" onclick="mostra('${id}')">
       <div class="av" style="background:${c.color}">${esc(c.initials)}</div>
-      <div><div class="t">${esc(c.title)}</div><div class="s">${c.count} messaggi · ${c.media} allegati</div></div>
+      <div><div class="t">${esc(c.title)}</div><div class="s">${c.count} ${translations[language]?.messages || 'messages'} · ${c.media} media</div></div>
       <span class="d">${esc(c.last)}</span>
       <span class="x" title="Togli dall'elenco" onclick="event.stopPropagation(); rimuovi('${id}')">✕</span></div>`;
   }).join('');
@@ -146,7 +146,7 @@ function mostra(id) {
   $('view').style.display = '';
   $('bav').textContent = c.initials; $('bav').style.background = c.color;
   $('btitle').textContent = c.title;
-  $('bsub').textContent = `${c.count} messaggi · dal ${c.first} al ${c.last}`;
+  $('bsub').textContent = `${c.count} ${translations[language]?.messages || 'messages'} · ${translations[language]?.from || 'from'} ${c.first} ${translations[language]?.to || 'to'} ${c.last}`;
   $('me').innerHTML = c.senders.map(s => `<option ${s === c.me ? 'selected' : ''}>${esc(s)}</option>`).join('');
   $('view').src = c.url + '?t=' + Date.now();
   renderList();
@@ -229,7 +229,7 @@ async function applyLanguage() {
 $('language').onchange = () => {language = $('language').value; applyLanguage();};
 $('theme').onclick = () => {document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark'));};
 if (localStorage.getItem('dark') === 'true') document.body.classList.add('dark');
-$('about').onclick = () => alert('BitNBit ChatPDF 1.0.0\nBitNBit · Vincenzo Ciccarelli\nAll rights reserved\n\nPDF · Markdown · CSV · TSV · JSON\nWindows / macOS\n\n'+(translations[language] || translations.it).local+'\nORCID: 0009-0001-9269-1237\nhttps://www.bitnbit.com/\nbitnbitdeveloper@gmail.com\nhttps://buymeacoffee.com/bitnbit\nCompatible with WhatsApp exports. Not affiliated with Meta.');
+$('about').onclick = () => alert('BitNBit ChatExport 1.0.0\nBitNBit · Vincenzo Ciccarelli\nAll rights reserved\n\nPDF · Markdown · CSV · TSV · JSON\nWindows / macOS\n\n'+(translations[language] || translations.it).local+'\nORCID: 0009-0001-9269-1237\nhttps://www.bitnbit.com/\nbitnbitdeveloper@gmail.com\nhttps://buymeacoffee.com/bitnbit\nCompatible with WhatsApp exports. Not affiliated with Meta.');
 window.addEventListener('pywebviewready', async () => {
   translations = await pywebview.api.translations();
   await applyLanguage();

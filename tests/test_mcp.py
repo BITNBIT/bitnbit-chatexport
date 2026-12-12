@@ -31,5 +31,5 @@ def test_stdio_protocol(tmp_path):
     result = subprocess.run([sys.executable,str(server),'--root',str(tmp_path)],input='\n'.join(json.dumps(r) for r in requests)+'\n',text=True,encoding='utf-8',capture_output=True,check=True)
     rows = [json.loads(l) for l in result.stdout.splitlines()]
     assert len(rows) == 2
-    assert rows[0]['result']['serverInfo']['name'] == 'bitnbit-chatpdf'
+    assert rows[0]['result']['serverInfo']['name'] == 'bitnbit-chatexport'
     assert 'ocr_attachment' in [t['name'] for t in rows[1]['result']['tools']]

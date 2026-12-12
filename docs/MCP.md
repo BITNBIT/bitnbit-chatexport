@@ -5,7 +5,7 @@ Run the server with the project Python environment. No extra MCP dependencies ar
 ```json
 {
   "mcpServers": {
-    "bitnbit-chatpdf": {
+    "bitnbit-chatexport": {
       "command": "/absolute/path/to/.venv/bin/python",
       "args": ["/absolute/path/to/mcp_server.py", "--root", "/absolute/path/to/your/chats"]
     }

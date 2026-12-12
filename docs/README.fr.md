@@ -1,10 +1,10 @@
-# BitNBit ChatPDF · Français
+# BitNBit ChatExport · Français
 
 Par **BitNBit · Vincenzo Ciccarelli**. Application locale pour Windows et macOS : exportez vos conversations WhatsApp en PDF, Markdown, CSV, TXT/TSV et JSON.
 
 WhatsApp fait partie du quotidien. Ce projet permet de conserver un historique clair des conversations importantes : messages, dates, participants et pièces jointes, à partir de vos propres exports, pour vos propres usages. Il ne récupère pas les données absentes et ne certifie pas l’authenticité des messages.
 
-Windows : téléchargez l’exécutable depuis les [Releases](https://github.com/BITNBIT/bitnbit-chatpdf/releases), ou installez Python 3.10+ et lancez `Avvia.bat`.
+Windows : téléchargez l’exécutable depuis les [Releases](https://github.com/BITNBIT/bitnbit-chatexport/releases), ou installez Python 3.10+ et lancez `Avvia.bat`.
 
 macOS : utilisez le ZIP de l’application lorsqu’il est disponible, ou lancez `bash Avvia.command`. Les builds ne sont pas signés/notariés et la validation interactive sur Mac reste à effectuer.
 

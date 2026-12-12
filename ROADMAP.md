@@ -1,4 +1,4 @@
-# BitNBit ChatPDF roadmap
+# BitNBit ChatExport roadmap
 
 ## Desktop 1.0 — Windows / macOS
 - [x] BitNBit branding and Vincenzo Ciccarelli signature

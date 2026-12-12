@@ -1,12 +1,12 @@
-# BitNBit ChatPDF — WhatsApp to PDF & Markdown
+# BitNBit ChatExport — WhatsApp to PDF & Markdown
 
 **Keep a clear, lasting history of the WhatsApp conversations that matter to you.**
 
-WhatsApp is part of everyday life. Important details, decisions and shared files can be difficult to revisit inside a long conversation. BitNBit ChatPDF turns the data you export from your own chats into an organized personal archive on Windows and macOS: messages, dates, participants and attachments stay together in a readable timeline.
+WhatsApp is part of everyday life. Important details, decisions and shared files can be difficult to revisit inside a long conversation. BitNBit ChatExport turns the data you export from your own chats into an organized personal archive on Windows and macOS: messages, dates, participants and attachments stay together in a readable timeline.
 
 Keep a conversation for personal reference, revisit what was said and when, or share selected documents for your own purposes. PDF and tabular exports make the same history usable by people, spreadsheets and optional AI tools. The app preserves available export data; it does not certify authenticity or recover missing history.
 
-[Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Releases](https://github.com/BITNBIT/bitnbit-chatpdf/releases)
+[Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Releases](https://github.com/BITNBIT/bitnbit-chatexport/releases)
 
 
 
@@ -26,7 +26,7 @@ Built by **BitNBit · Vincenzo Ciccarelli**. Local processing, no account, no ch
 
 ## Install on Windows
 
-Download the Windows executable from Releases when available and open `BitNBitChatPDF.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
+Download the Windows executable from Releases when available and open `BitNBitChatExport.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
 
 From source: install **Python 3.10+**, then double-click `Avvia.bat`. It creates a project-local virtual environment and installs the dependencies.
 
@@ -73,9 +73,9 @@ OCR is optional and requires a separately installed Tesseract executable and lan
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 # Windows
-python -m PyInstaller --clean --noconfirm --onefile --windowed --name BitNBitChatPDF --icon ui/icon.ico --add-data "ui;ui" app.py
+python -m PyInstaller --clean --noconfirm --onefile --windowed --name BitNBitChatExport --icon ui/icon.ico --add-data "ui;ui" app.py
 # macOS
-python -m PyInstaller --clean --noconfirm --windowed --name "BitNBit ChatPDF" --icon ui/icon.icns --add-data "ui:ui" app.py
+python -m PyInstaller --clean --noconfirm --windowed --name "BitNBit ChatExport" --icon ui/icon.icns --add-data "ui:ui" app.py
 ```
 
 GitHub Actions runs tests on Windows and macOS and creates native build artifacts. Version tags (`v*`) publish build archives to Releases. Python source can be run on either system independently of binary build availability.
@@ -100,6 +100,6 @@ GitHub Actions runs tests on Windows and macOS and creates native build artifact
 
 Your chat data and exports remain yours. Third-party dependencies keep their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Public GitHub hosting permits viewing/forking under GitHub's applicable terms; this notice does not override those terms, mandatory law or rights granted for previously distributed versions. No exclusive copyright claim is made over the abstract idea of archiving conversations.
 
-PyMuPDF is not used or bundled. WhatsApp is a trademark of Meta; BitNBit ChatPDF is independent and not affiliated with Meta.
+PyMuPDF is not used or bundled. WhatsApp is a trademark of Meta; BitNBit ChatExport is independent and not affiliated with Meta.
 
 Keywords: WhatsApp chat export, WhatsApp to PDF, chat to Markdown, conversation archive, CSV, JSON, local AI, MCP, Windows, macOS.

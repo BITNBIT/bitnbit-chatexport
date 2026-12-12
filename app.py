@@ -239,7 +239,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
     api = Api(root, port)
-    window = webview.create_window("BitNBit ChatPDF · Vincenzo Ciccarelli", f"http://127.0.0.1:{port}/index.html", js_api=api,
+    window = webview.create_window("BitNBit ChatExport · Vincenzo Ciccarelli", f"http://127.0.0.1:{port}/index.html", js_api=api,
                                    width=1280, height=860, min_size=(900, 600), background_color="#f0f2f5")
     api._window = window
 

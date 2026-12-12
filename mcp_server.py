@@ -77,7 +77,7 @@ class Session:
 
 
 def main():
-    parser = argparse.ArgumentParser(description='BitNBit ChatPDF MCP · local stdio')
+    parser = argparse.ArgumentParser(description='BitNBit ChatExport MCP · local stdio')
     parser.add_argument('--root',required=True,help='Only read/write within this folder')
     args = parser.parse_args()
     session = Session(args.root)
@@ -92,7 +92,7 @@ def main():
             if method == 'initialize':
                 version = params.get('protocolVersion')
                 version = version if version in ['2024-11-05','2025-03-26','2025-06-18'] else '2025-03-26'
-                result = {'protocolVersion':version,'capabilities':{'tools':{}},'serverInfo':{'name':'bitnbit-chatpdf','version':'1.0.0'}}
+                result = {'protocolVersion':version,'capabilities':{'tools':{}},'serverInfo':{'name':'bitnbit-chatexport','version':'1.0.0'}}
             elif method == 'ping':
                 result = {}
             elif method == 'tools/list':
