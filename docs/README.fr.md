@@ -4,9 +4,9 @@ Par **BitNBit · Vincenzo Ciccarelli**. Application locale pour Windows et macOS
 
 WhatsApp fait partie du quotidien. Ce projet permet de conserver un historique clair des conversations importantes : messages, dates, participants et pièces jointes, à partir de vos propres exports, pour vos propres usages. Il ne récupère pas les données absentes et ne certifie pas l’authenticité des messages.
 
-Windows : téléchargez l’exécutable depuis les [Releases](https://github.com/BITNBIT/bitnbit-chatexport/releases), ou installez Python 3.10+ et lancez `Avvia.bat`.
+Windows : [Télécharger directement ChatExport 1.0 pour Windows (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip), décompressez l’archive et lancez `BitNBitChatExport.exe`. Depuis les sources, installez Python 3.10+ et lancez `Avvia.bat`.
 
-macOS : utilisez le ZIP de l’application lorsqu’il est disponible, ou lancez `bash Avvia.command`. Les builds ne sont pas signés/notariés et la validation interactive sur Mac reste à effectuer.
+macOS Apple Silicon : [Télécharger directement ChatExport 1.0 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip) et décompressez l’application. Les builds ne sont pas signés/notariés et la validation interactive sur Mac reste à effectuer.
 
 Importez l’archive ZIP WhatsApp, choisissez votre nom, puis la vue **Conversation** ou **Tableau**. Sélectionnez un format et cliquez sur **Exporter**. Markdown, CSV et TSV utilisent un tableau ; JSON conserve les champs structurés. Partagez également le dossier média associé.
 

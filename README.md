@@ -8,6 +8,13 @@ Keep a conversation for personal reference, revisit what was said and when, or s
 
 [Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Releases](https://github.com/BITNBIT/bitnbit-chatexport/releases)
 
+## Download
+
+- [Windows - download ChatExport 1.0 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip)
+- [macOS Apple Silicon - download ChatExport 1.0 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip)
+- [All release files and source](https://github.com/BITNBIT/bitnbit-chatexport/releases/tag/v1.0.0)
+
+
 
 
 Built by **BitNBit · Vincenzo Ciccarelli**. Local processing, no account, no chat uploads.
@@ -26,13 +33,13 @@ Built by **BitNBit · Vincenzo Ciccarelli**. Local processing, no account, no ch
 
 ## Install on Windows
 
-Download the Windows executable from Releases when available and open `BitNBitChatExport.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
+Download the [Windows ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip), extract it, then open `BitNBitChatExport.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
 
 From source: install **Python 3.10+**, then double-click `Avvia.bat`. It creates a project-local virtual environment and installs the dependencies.
 
 ## Install on macOS
 
-Use the macOS `.app` ZIP from Releases when available. Builds are unsigned/not notarized; the GitHub workflow builds the app on macOS, while interactive validation on a physical Mac is still pending. The initial workflow targets Apple Silicon; Intel users can run from source or build locally.
+Download the [macOS Apple Silicon ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip). Builds are unsigned/not notarized; the GitHub workflow builds the app on macOS, while interactive validation on a physical Mac is still pending. Intel users can run from source or build locally.
 
 From source:
 

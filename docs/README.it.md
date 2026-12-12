@@ -10,9 +10,9 @@ Non ricostruisce dati mancanti e non certifica l’autenticità dei messaggi.
 
 ## Avvio rapido
 
-Windows: scarica l’eseguibile dalla [pagina Release](https://github.com/BITNBIT/bitnbit-chatexport/releases), se disponibile. Dal sorgente: installa Python 3.10+ e fai doppio clic su `Avvia.bat`.
+Windows: [Scarica ChatExport 1.0 per Windows (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip), estrai il pacchetto e avvia `BitNBitChatExport.exe`.
 
-Mac: scarica il pacchetto `.app` dalla stessa pagina, quando la build è disponibile; oppure esegui `bash Avvia.command`. Build non firmata e non notarizzata; verifica interattiva su Mac ancora da completare.
+Mac Apple Silicon: [Scarica ChatExport 1.0 per macOS (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip) ed estrai il pacchetto `.app`. Build non firmata e non notarizzata; verifica interattiva su Mac ancora da completare.
 
 1. Esporta la chat da WhatsApp includendo i media.
 2. Importa lo ZIP nel programma.
