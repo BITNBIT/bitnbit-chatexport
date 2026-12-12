@@ -1,0 +1,5 @@
+pywebview>=6.0,<7
+pypdf>=6.0,<8
+pypdfium2>=4.30,<6
+reportlab>=4.2,<6
+pillow>=10.4,<14

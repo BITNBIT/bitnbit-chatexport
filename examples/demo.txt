@@ -1,0 +1,10 @@
+12/12/26, 09:00 - Alex: Benvenuto in BitNBit ChatPDF!
+12/12/26, 09:01 - Sam: Questa è una conversazione fittizia per provare il programma.
+12/12/26, 09:02 - Alex: Welcome! Choose English, Italiano or Français.
+12/12/26, 09:03 - Sam: Bonjour ! Les messages restent sur votre ordinateur.
+12/12/26, 09:04 - Alex: Passa alla vista Tabella per controllare data, ora e mittente.
+12/12/26, 09:05 - Sam: Il Markdown mantiene le righe della conversazione, anche con testo su più righe:
+Prima riga | esempio
+Seconda riga, con accenti: è, é, à.
+12/12/26, 09:06 - Alex: Puoi esportare PDF, Markdown, CSV, TXT/TSV e JSON.
+12/12/26, 09:07 - Sam: Un file omesso nell'esportazione non può essere ricostruito dal programma.

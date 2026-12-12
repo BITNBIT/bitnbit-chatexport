@@ -1,0 +1,41 @@
+# Chat e documenti personali: non vanno mai pubblicati
+*.zip
+*.pdf
+*.txt
+!requirements.txt
+*.opus
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.webp
+Chat WhatsApp*
+WhatsApp Chat*
+
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.venv/
+bin/
+!docs/*.png
+
+# Future mobile prototype, not part of desktop 1.0
+/web/
+/node_modules/
+/package.json
+/package-lock.json
+.promemoria-fatto
+release/
+*.log
+.pytest_cache/
+!tests/*.txt
+!docs/*.txt
+!examples/*.txt
+
+!requirements-dev.txt
+!ui/*.png
+
+# Desktop captures are private; never publish screenshots.
+/docs/*.png

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>BitNBit ChatPDF</title>
+<style>
+  :root { --green:#00a884; --green-d:#008069; --bg:#f0f2f5; --line:#e9edef; --text:#111b21; --sub:#667781; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; font-family:"Segoe UI", Helvetica, Arial, sans-serif; color:var(--text); background:var(--bg); }
+  body { display:flex; overflow:hidden; }
+  button { font:inherit; cursor:pointer; border:0; border-radius:20px; padding:8px 16px; }
+  .primary { background:var(--green); color:#fff; font-weight:600; }
+  .primary:hover { background:var(--green-d); }
+  .ghost { background:transparent; color:var(--green-d); border:1px solid #d1d7db; background:#fff; }
+  .ghost:hover { background:#f5f6f6; }
+  button:disabled { opacity:.5; cursor:default; }
+
+  aside { width:360px; flex:none; background:#fff; border-right:1px solid #d1d7db; display:flex; flex-direction:column; }
+  .brand { height:59px; background:var(--bg); display:flex; align-items:center; gap:10px; padding:0 16px; border-bottom:1px solid #d1d7db; }
+  .brand .logo { width:36px; height:36px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .brand b { font-size:16px; } .brand small { display:block; color:var(--sub); font-size:12px; }
+  .actions { padding:12px 14px; display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  .list { flex:1; overflow:auto; }
+  .item { display:flex; gap:12px; align-items:center; padding:10px 14px; cursor:pointer; border-bottom:1px solid var(--line); position:relative; }
+  .item:hover { background:#f5f6f6; } .item.sel { background:#f0f2f5; }
+  .av { width:46px; height:46px; border-radius:50%; flex:none; color:#fff; font-weight:600; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .item .t { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item .s { font-size:13px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item .d { position:absolute; right:14px; top:11px; font-size:11.5px; color:var(--sub); }
+  .item .x { position:absolute; right:12px; bottom:9px; color:#8696a0; font-size:16px; display:none; }
+  .item:hover .x { display:block; } .item .x:hover { color:#e53935; }
+  .item > div:nth-child(2) { min-width:0; flex:1; padding-right:56px; }
+  .drop { margin:14px; padding:18px; border:2px dashed #d1d7db; border-radius:12px; color:var(--sub); text-align:center; font-size:13px; }
+  .opts { padding:10px 14px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); display:flex; flex-direction:column; gap:6px; }
+  .opts label { display:flex; gap:8px; align-items:center; cursor:pointer; }
+
+  main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .bar { height:59px; background:var(--bg); border-bottom:1px solid #d1d7db; display:flex; align-items:center; gap:10px; padding:0 16px; }
+  .bar .title { flex:1; min-width:0; }
+  .bar .title b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar .title small { color:var(--sub); font-size:12.5px; }
+  .bar select { font:inherit; padding:6px 8px; border-radius:8px; border:1px solid #d1d7db; background:#fff; max-width:240px; }
+  .bar .lbl { font-size:13px; color:var(--sub); }
+  iframe { flex:1; border:0; width:100%; background:#efeae2; }
+  .empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--sub);
+           background:#f8f9fa; border-bottom:6px solid var(--green); padding:40px; }
+  .empty h1 { font-weight:300; color:#41525d; font-size:30px; margin:18px 0 8px; }
+  .empty p { max-width:520px; line-height:21px; font-size:14px; }
+  .empty ol { text-align:left; max-width:520px; font-size:14px; line-height:22px; }
+  .status { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:#323739; color:#fff; padding:10px 18px;
+            border-radius:8px; font-size:14px; display:none; align-items:center; gap:10px; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:20; max-width:80vw; }
+  .status.on { display:flex; }
+  .spin { width:16px; height:16px; border:2px solid #fff; border-right-color:transparent; border-radius:50%; animation:r 0.8s linear infinite; }
+  @keyframes r { to { transform:rotate(360deg); } }
+  .toast a { color:#7fe0c7; cursor:pointer; text-decoration:underline; margin-left:8px; }
+  .dragging aside .drop { border-color:var(--green); color:var(--green-d); background:#e7fce3; }
+
+:root {--green:#285b4c;--green-d:#194438;--bg:#f4f3ed;--line:#e4e6dc;--text:#213d36;--sub:#6b7b73}
+.brand{height:80px;background:#fff}.brand b{font-size:19px;letter-spacing:-.7px}.brand small{font-size:10px;letter-spacing:.7px}.brand img{border-radius:11px}
+.actions{padding:18px 14px}button{border-radius:8px}.primary{padding:10px 15px}.empty{background:#f8f7f1;border-bottom:3px solid #285b4c}.empty h1{font-size:32px;letter-spacing:-1px;font-weight:400}.empty ol{font-size:12px;color:#718079;line-height:24px}.bar{height:auto;min-height:75px;flex-wrap:wrap;padding:12px 16px}.bar .title{min-width:120px}.bar select{max-width:180px;font-size:12px}.bar button{font-size:12px}.prefs{display:flex;padding:12px 14px;border-top:1px solid var(--line);gap:8px}.prefs select{flex:1;background:transparent;color:inherit;border:1px solid #d1d7db;border-radius:6px;padding:8px}#table-panel{flex:1;overflow:auto;background:white}#table-panel table{width:100%;border-collapse:collapse;font-size:12px}#table-panel th{background:#e8eee6;position:sticky;top:0;text-align:left}#table-panel td,#table-panel th{padding:12px;border-bottom:1px solid #e6e9e3;vertical-align:top}#table-panel td:nth-child(5){white-space:pre-wrap;min-width:250px;max-width:600px;overflow-wrap:anywhere}#table-panel td{max-width:250px;overflow-wrap:anywhere}#table-panel tr:nth-child(even){background:#f8faf6}[hidden]{display:none!important}.dark{--bg:#192a25;--text:#e4eee6;--sub:#aec0b3;--line:#3a5145}.dark aside,.dark .brand,.dark .opts,.dark .item,.dark #table-panel{background:#243c31;color:#e4eee6}.dark .empty{background:#192a25}.dark .empty h1{color:#e4eee6}.dark .item.sel,.dark #table-panel th{background:#3a5145}.dark #table-panel tr:nth-child(even){background:#294234}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <img src="icon.png" width="40" height="40" alt="BitNBit">
+    <div><b>BitNBit ChatPDF</b><small>BitNBit · Vincenzo Ciccarelli</small></div>
+  </div>
+  <div class="actions">
+    <button class="primary" onclick="importa()">＋ Importa chat</button>
+    <button class="ghost" onclick="importaCartella()">Da cartella</button>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="prefs"><select id="language" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option></select><button id="theme">◐</button><button id="about">ⓘ</button></div>
+  <div class="drop" id="drop">Trascina qui gli .zip esportati da WhatsApp</div>
+  <div class="opts"><label><input id="sha256" type="checkbox" checked> SHA-256</label>
+    <label><input type="checkbox" id="embed" checked> Incorpora vocali, video e documenti nel PDF</label>
+    <button class="ghost" id="all" onclick="convertiTutte()" disabled>Converti tutte in PDF</button>
+  </div>
+</aside>
+<main>
+  <div class="bar" id="bar" style="display:none">
+    <div class="av" id="bav" style="width:40px;height:40px;font-size:15px"></div>
+    <div class="title"><b id="btitle"></b><small id="bsub"></small></div>
+    <span class="lbl">Io sono:</span>
+    <select id="me" onchange="cambiaIo()"></select>
+    <button id="chat-tab" class="ghost" onclick="switchView(false)">Conversazione</button><button id="table-tab" class="ghost" onclick="switchView(true)">Tabella</button>
+    <select id="format" aria-label="Export format"><option value="pdf">PDF</option><option value="md">Markdown</option><option value="csv">CSV</option><option value="tsv">TXT / TSV</option><option value="json">JSON</option></select><button id="export-one" class="primary" onclick="converti()">Esporta</button>
+  </div>
+  <iframe sandbox="allow-scripts allow-popups allow-downloads" id="view" style="display:none"></iframe>
+  <div id="table-panel" hidden><table><thead><tr><th>ID</th><th data-col="date">Data</th><th data-col="time">Ora</th><th data-col="sender">Mittente</th><th data-col="message">Messaggio</th><th data-col="attachment">Allegato</th><th data-col="status">Stato</th></tr></thead><tbody id="table-body"></tbody></table></div>
+  <div class="empty" id="empty">
+    <img src="icon.png" width="100" height="100" alt="BitNBit">
+    <h1 id="welcome-title">Le conversazioni, in ordine.</h1>
+    <p id="welcome-description">Importa le chat, leggile come conversazioni o tabelle e crea documenti da condividere.</p>
+    <p id="local-note">I tuoi file restano su questo computer.</p>    <ol>
+      <li>Su WhatsApp apri la chat → <b>⋮ Altro → Esporta chat → Includi media</b></li>
+      <li>Salva lo <b>.zip</b> sul computer (Drive, e-mail, cavo…)</li>
+      <li>Premi <b>＋ Importa chat</b> oppure trascinalo in questa finestra</li>
+    </ol>
+  </div>
+</main>
+<div class="status" id="status"><div class="spin" id="spin"></div><span id="stext"></span></div>
+
+<script>
+let chats = {}, current = null, toastTimer = null, tableMode = false, translations = {}, language = localStorage.getItem('language') || 'it';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function setStatus(text, busy) {
+  const st = $('status');
+  clearTimeout(toastTimer);
+  if (!text) { st.classList.remove('on'); return; }
+  $('stext').innerHTML = esc(text);
+  $('spin').style.display = busy ? '' : 'none';
+  st.classList.add('on');
+}
+function toast(html, ms = 7000) {
+  const st = $('status');
+  $('spin').style.display = 'none';
+  $('stext').innerHTML = html;
+  st.classList.add('on', 'toast');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => st.classList.remove('on'), ms);
+}
+
+function renderList() {
+  const ids = Object.keys(chats);
+  $('list').innerHTML = ids.map(id => {
+    const c = chats[id];
+    return `<div class="item ${id === current ? 'sel' : ''}" onclick="mostra('${id}')">
+      <div class="av" style="background:${c.color}">${esc(c.initials)}</div>
+      <div><div class="t">${esc(c.title)}</div><div class="s">${c.count} messaggi · ${c.media} allegati</div></div>
+      <span class="d">${esc(c.last)}</span>
+      <span class="x" title="Togli dall'elenco" onclick="event.stopPropagation(); rimuovi('${id}')">✕</span></div>`;
+  }).join('');
+  $('all').disabled = ids.length === 0;
+  $('drop').style.display = ids.length ? 'none' : '';
+}
+
+function mostra(id) {
+  current = id;
+  const c = chats[id];
+  $('empty').style.display = 'none';
+  $('bar').style.display = '';
+  $('view').style.display = '';
+  $('bav').textContent = c.initials; $('bav').style.background = c.color;
+  $('btitle').textContent = c.title;
+  $('bsub').textContent = `${c.count} messaggi · dal ${c.first} al ${c.last}`;
+  $('me').innerHTML = c.senders.map(s => `<option ${s === c.me ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $('view').src = c.url + '?t=' + Date.now();
+  renderList();
+  switchView(tableMode);
+}
+
+function onImported(res) {
+  setStatus('', false);
+  (res.chats || []).forEach(c => chats[c.id] = c);
+  renderList();
+  if (res.chats && res.chats.length) mostra(res.chats[res.chats.length - 1].id);
+  if (res.errors && res.errors.length) toast('⚠ ' + res.errors.map(esc).join('<br>'), 12000);
+}
+
+async function importa() { setStatus('Scelgo i file…', true); onImported(await pywebview.api.importa()); }
+async function importaCartella() { setStatus('Scelgo la cartella…', true); onImported(await pywebview.api.importa_cartella()); }
+
+async function cambiaIo() {
+  const c = await pywebview.api.imposta_io(current, $('me').value);
+  chats[c.id] = c; mostra(c.id);
+}
+async function rimuovi(id) {
+  await pywebview.api.rimuovi(id); delete chats[id];
+  if (current === id) { current = null; $('table-panel').hidden = true; $('bar').style.display = 'none'; $('view').style.display = 'none'; $('empty').style.display = ''; }
+  renderList();
+}
+async function converti() {
+  if (!current) return;
+  setStatus('Scegli dove salvare il PDF…', true);
+  const r = await pywebview.api.export_document(current, $('format').value, $('embed').checked, $('sha256').checked);
+  if (r.ok) {
+    const p = JSON.stringify(r.pdf).replace(/"/g, '&quot;');
+    toast(`✔ ${esc($('format').value.toUpperCase())} <a onclick="pywebview.api.apri(${p})">Apri</a><a onclick="pywebview.api.mostra_in_cartella(${p})">Mostra nella cartella</a>`, 15000);
+  } else if (!r.cancelled) toast('⚠ ' + esc(r.error), 12000);
+}
+async function convertiTutte() {
+  setStatus('Scegli la cartella dove salvare i PDF…', true);
+  const r = await pywebview.api.converti_tutte($('embed').checked);
+  if (r.cancelled) return;
+  const f = JSON.stringify(r.folder).replace(/"/g, '&quot;');
+  toast(`✔ ${r.pdfs.length} PDF creati <a onclick="pywebview.api.apri(${f})">Apri cartella</a>` +
+        (r.errors.length ? '<br>⚠ ' + r.errors.map(esc).join('<br>') : ''), 15000);
+}
+
+document.addEventListener('dragenter', () => document.body.classList.add('dragging'));
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
+document.addEventListener('drop', () => { document.body.classList.remove('dragging'); setStatus('Importo…', true); });
+
+async function switchView(table) {
+  tableMode = table;
+  $('view').style.display = current && !table ? '' : 'none';
+  $('table-panel').hidden = !current || !table;
+  if (current && table) {
+    const rows = await pywebview.api.table(current);
+    $('table-body').innerHTML = rows.map(r => '<tr>' + ['ID','Date','Time','Sender','Message','Attachment','Status'].map(k => '<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('');
+  }
+}
+async function applyLanguage() {
+  const t = translations[language] || translations.it;
+  if (!t) return;
+  document.documentElement.lang = language;
+  $('language').value = language;
+  document.querySelector('[onclick="importa()"]').textContent = t.import;
+  document.querySelector('[onclick="importaCartella()"]').textContent = t.folder;
+  $('export-one').textContent = t.export;
+  $('all').textContent = 'PDF · ' + t.all;
+  $('drop').textContent = t.drop;
+  $('embed').parentNode.lastChild.textContent = ' ' + t.embed;
+  document.querySelector('.bar .lbl').textContent = t.me;
+  $('chat-tab').textContent = t.chat; $('table-tab').textContent = t.table;
+  $('welcome-title').textContent = t.empty;
+  $('welcome-description').textContent = t.description;
+  $('local-note').textContent = t.local;
+  document.querySelector('.empty ol').hidden = language !== 'it';
+  document.querySelectorAll('[data-col]').forEach(e => e.textContent = t[e.dataset.col]);
+  await pywebview.api.set_language(language);
+  localStorage.setItem('language', language);
+  if (current) mostra(current);
+}
+$('language').onchange = () => {language = $('language').value; applyLanguage();};
+$('theme').onclick = () => {document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark'));};
+if (localStorage.getItem('dark') === 'true') document.body.classList.add('dark');
+$('about').onclick = () => alert('BitNBit ChatPDF 1.0.0\nBitNBit · Vincenzo Ciccarelli\nAll rights reserved\n\nPDF · Markdown · CSV · TSV · JSON\nWindows / macOS\n\n'+(translations[language] || translations.it).local+'\nORCID: 0009-0001-9269-1237\nhttps://www.bitnbit.com/\nbitnbitdeveloper@gmail.com\nhttps://buymeacoffee.com/bitnbit\nCompatible with WhatsApp exports. Not affiliated with Meta.');
+window.addEventListener('pywebviewready', async () => {
+  translations = await pywebview.api.translations();
+  await applyLanguage();
+
+  (await pywebview.api.lista()).forEach(c => chats[c.id] = c);
+  renderList();
+});
+</script>
+</body>
+</html>
