@@ -229,7 +229,17 @@ async function applyLanguage() {
 $('language').onchange = () => {language = $('language').value; applyLanguage();};
 $('theme').onclick = () => {document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark'));};
 if (localStorage.getItem('dark') === 'true') document.body.classList.add('dark');
-$('about').onclick = () => alert('BitNBit ChatExport 1.0.0\nBitNBit · Vincenzo Ciccarelli\nAll rights reserved\n\nPDF · Markdown · CSV · TSV · JSON\nWindows / macOS\n\n'+(translations[language] || translations.it).local+'\nORCID: 0009-0001-9269-1237\nhttps://www.bitnbit.com/\nbitnbitdeveloper@gmail.com\nhttps://buymeacoffee.com/bitnbit\nCompatible with WhatsApp exports. Not affiliated with Meta.');
+$('about').onclick = async () => {
+  const api = window.pywebview && window.pywebview.api;
+  const ver = api && api.versione ? await api.versione() : '';
+  alert('BitNBit ChatExport '+ver+'\nBitNBit · Vincenzo Ciccarelli\nAll rights reserved\n\nPDF · Markdown · CSV · TSV · JSON\nWindows / macOS\n\n'+(translations[language] || translations.it).local+'\nORCID: 0009-0001-9269-1237\nhttps://www.bitnbit.com/\nbitnbitdeveloper@gmail.com\nhttps://buymeacoffee.com/bitnbit\nCompatible with WhatsApp exports. Not affiliated with Meta.');
+  if (!api || !api.controlla_aggiornamenti) return;
+  const it = (document.documentElement.lang || language || 'it').startsWith('it');
+  if (!confirm(it ? 'Cercare una versione più recente su GitHub? (legge solo la pagina pubblica delle release)' : 'Check GitHub for a newer version? (reads only the public releases page)')) return;
+  const r = await api.controlla_aggiornamenti();
+  if (r.nuova) { if (confirm((it ? 'È disponibile la versione ' : 'Version ') + r.nuova + (it ? '. Aprire la pagina di download?' : ' is available. Open the download page?'))) api.apri_pagina_download(); }
+  else alert(r.errore ? (it ? 'GitHub non raggiungibile: riprova più tardi.' : 'GitHub not reachable: try again later.') : (it ? 'Hai già la versione più recente.' : 'You already have the latest version.'));
+};
 window.addEventListener('pywebviewready', async () => {
   translations = await pywebview.api.translations();
   await applyLanguage();

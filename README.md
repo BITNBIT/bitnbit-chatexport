@@ -10,9 +10,9 @@ Keep a conversation for personal reference, revisit what was said and when, or s
 
 ## Download
 
-- [Windows - download ChatExport 1.0 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip)
-- [macOS Apple Silicon - download ChatExport 1.0 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip)
-- [All release files and source](https://github.com/BITNBIT/bitnbit-chatexport/releases/tag/v1.0.0)
+- [Windows - download ChatExport 1.1 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/latest/download/BitNBitChatExport-Windows.zip)
+- [macOS Apple Silicon - download ChatExport 1.1 (ZIP)](https://github.com/BITNBIT/bitnbit-chatexport/releases/latest/download/BitNBitChatExport-macOS-AppleSilicon.zip)
+- [All release files and source](https://github.com/BITNBIT/bitnbit-chatexport/releases/latest)
 
 
 
@@ -20,6 +20,8 @@ Keep a conversation for personal reference, revisit what was said and when, or s
 Built by **BitNBit · Vincenzo Ciccarelli**. Local processing, no account, no chat uploads.
 
 ## Features
+
+- **New in 1.1:** the ⓘ button can check GitHub for a newer version, only when you ask (it reads the public releases page and sends no chat data).
 
 - Import Android/iPhone WhatsApp exports: ZIP (including extensionless archives), extracted folders or TXT with media nearby.
 - Read a conversation with photos, playable voice notes and videos, or switch to a **structured table**.
@@ -33,13 +35,13 @@ Built by **BitNBit · Vincenzo Ciccarelli**. Local processing, no account, no ch
 
 ## Install on Windows
 
-Download the [Windows ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-Windows.zip), extract it, then open `BitNBitChatExport.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
+Download the [Windows ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/latest/download/BitNBitChatExport-Windows.zip), extract it, then open `BitNBitChatExport.exe`. No Python installation is needed for the executable. Microsoft Edge WebView2 Runtime is required for the window; it is normally available on supported Windows systems.
 
 From source: install **Python 3.10+**, then double-click `Avvia.bat`. It creates a project-local virtual environment and installs the dependencies.
 
 ## Install on macOS
 
-Download the [macOS Apple Silicon ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/download/v1.0.0/BitNBitChatExport-macOS-AppleSilicon.zip). Builds are unsigned/not notarized; the GitHub workflow builds the app on macOS, while interactive validation on a physical Mac is still pending. Intel users can run from source or build locally.
+Download the [macOS Apple Silicon ZIP directly](https://github.com/BITNBIT/bitnbit-chatexport/releases/latest/download/BitNBitChatExport-macOS-AppleSilicon.zip). Builds are unsigned/not notarized; the GitHub workflow builds the app on macOS, while interactive validation on a physical Mac is still pending. Intel users can run from source or build locally.
 
 From source:
 

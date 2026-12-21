@@ -19,12 +19,14 @@ import threading
 import webview
 from webview.dom import DOMEventHandler
 
+import aggiornamenti
 import wachat
 import desktop_exports
 from desktop_i18n import LABELS
 
 HERE = os.path.dirname(os.path.abspath(sys.argv[0] if getattr(sys, "frozen", False) else __file__))
 UI_DIR = getattr(sys, "_MEIPASS", HERE)
+APP_VERSION = "1.1.0"
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -227,6 +229,18 @@ class Api:
 
     def browser_ok(self):
         return bool(wachat.find_browser())
+
+    def versione(self):
+        return APP_VERSION
+
+    def controlla_aggiornamenti(self):
+        """Solo su richiesta: legge l'ultima release pubblica su GitHub."""
+        return aggiornamenti.versione_nuova(APP_VERSION)
+
+    def apri_pagina_download(self):
+        import webbrowser
+        webbrowser.open(aggiornamenti.PAGINA)
+        return True
 
 
 def main():
