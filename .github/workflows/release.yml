@@ -1,0 +1,59 @@
+name: Release
+
+# Allega alla release i pacchetti Windows e macOS gia' costruiti e provati da build.yml
+# sullo stesso commit del tag. Non serve un Mac libero al momento della pubblicazione.
+# Parte: quando si pubblica una release, quando finisce una build di main,
+# oppure a mano da Actions. Se i pacchetti ci sono gia', non fa nulla.
+
+on:
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ["Desktop tests and builds"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  allega:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Allega i pacchetti mancanti all'ultima release
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+          echo "Release $tag, commit $sha"
+          allega() {
+            local artefatto=$1 file=$2 id
+            if gh api "repos/$GH_REPO/releases/latest" --jq '.assets[].name' | grep -qx "$file"; then
+              echo "$file: gia' presente"; return
+            fi
+            id=$(gh api "repos/$GH_REPO/actions/artifacts?name=$artefatto&per_page=100" \
+              --jq "[.artifacts[] | select(.expired == false and .workflow_run.head_sha == \"$sha\")][0].id // empty")
+            if [ -z "$id" ]; then
+              echo "::warning::$file: nessuna build pronta per $sha, verra' allegato alla prossima"; return
+            fi
+            rm -rf tmp && mkdir tmp
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > tmp/a.zip
+            unzip -q tmp/a.zip -d tmp
+            unzip -tq "tmp/$file"
+            gh release upload "$tag" "tmp/$file"
+            echo "$file: allegato"
+          }
+          allega BitNBitChatExport-Windows BitNBitChatExport-Windows.zip
+          allega BitNBitChatExport-macOS BitNBitChatExport-macOS-AppleSilicon.zip
